@@ -55,7 +55,7 @@ function switchMode(mode) {
 function showStartScreen() {
   appContent.innerHTML = `
     <div id="start-screen">
-        <h2><ruby>裏千家<rt>うらせんけ</rt></ruby> <ruby>熊谷<rt>くまがい</rt></ruby><ruby>社中<rt>しゃちゅう</rt></ruby>へようこそ</h2>
+        <h2><ruby>裏千家<rt>うらせんけ</rt></ruby> <ruby>熊谷<rt>くまがい</rt></ruby><ruby>社中<rt>しゃちゅう</rt></ruby>へ<br>ようこそ</h2>
         <p>お<ruby>稽古<rt>けいこ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に、<ruby>正<rt>ただ</rt></ruby>しい<ruby>所作<rt>しょさ</rt></ruby>（<ruby>動画<rt>どうが</rt></ruby>）、<ruby>歴史<rt>れきし</rt></ruby>（<ruby>家元<rt>いえもと</rt></ruby>）、そして<ruby>季節<rt>きせつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby>をチェックしましょう。</p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
           <button id="start-etiquette" class="primary-btn"><ruby>作法<rt>さほう</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ</button>
