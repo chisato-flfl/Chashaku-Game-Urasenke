@@ -411,7 +411,7 @@ function showSchedule() {
   }
 
   // August
-  const lessonDaysAugust = [7, 8, 12, 21, 28, 29];
+  const lessonDaysAugust = [7, 8, 21, 22, 28, 29];
   const daysInMonthAugust = 31;
   const startDayAugust = 6; // August 1st 2026 is Saturday (6)
   
