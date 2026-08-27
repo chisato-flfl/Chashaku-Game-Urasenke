@@ -412,6 +412,26 @@ function showSchedule() {
     `;
   }
 
+  // September
+  const lessonDaysSeptember = [11, 12, 18, 19, 25, 26];
+  const daysInMonthSeptember = 30;
+  const startDaySeptember = 2; // September 1st 2026 is Tuesday (2)
+  
+  let calendarHtmlSeptember = '';
+  for (let i = 0; i < startDaySeptember; i++) {
+    calendarHtmlSeptember += '<div class="calendar-day empty"></div>';
+  }
+  
+  for (let day = 1; day <= daysInMonthSeptember; day++) {
+    const isLesson = lessonDaysSeptember.includes(day);
+    calendarHtmlSeptember += `
+      <div class="calendar-day ${isLesson ? 'lesson-day' : ''}">
+        <span class="day-num">${day}</span>
+        ${isLesson ? '<span class="lesson-label">お<ruby>稽古<rt>けいこ</rt></ruby></span>' : ''}
+      </div>
+    `;
+  }
+
   // August
   const lessonDaysAugust = [7, 8, 21, 22, 28, 29];
   const daysInMonthAugust = 31;
@@ -477,7 +497,17 @@ function showSchedule() {
         <h2>お<ruby>稽古<rt>けいこ</rt></ruby>カレンダー</h2>
         <p><ruby>熊谷<rt>くまがい</rt></ruby><ruby>社中<rt>しゃちゅう</rt></ruby>のお<ruby>稽古<rt>けいこ</rt></ruby><ruby>日<rt>び</rt></ruby>は<ruby>以下<rt>いか</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです。</p>
         
-        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;"><ruby>八月<rt>はちがつ</rt></ruby></h3>
+        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;"><ruby>九月<rt>くがつ</rt></ruby></h3>
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <div><ruby>日<rt>にち</rt></ruby></div><div><ruby>月<rt>げつ</rt></ruby></div><div><ruby>火<rt>か</rt></ruby></div><div><ruby>水<rt>すい</rt></ruby></div><div><ruby>木<rt>もく</rt></ruby></div><div><ruby>金<rt>きん</rt></ruby></div><div><ruby>土<rt>ど</rt></ruby></div>
+            </div>
+            <div class="calendar-grid">
+                ${calendarHtmlSeptember}
+            </div>
+        </div>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 0.5rem;"><ruby>八月<rt>はちがつ</rt></ruby></h3>
         <div class="calendar-card">
             <div class="calendar-header">
                 <div><ruby>日<rt>にち</rt></ruby></div><div><ruby>月<rt>げつ</rt></ruby></div><div><ruby>火<rt>か</rt></ruby></div><div><ruby>水<rt>すい</rt></ruby></div><div><ruby>木<rt>もく</rt></ruby></div><div><ruby>金<rt>きん</rt></ruby></div><div><ruby>土<rt>ど</rt></ruby></div>
