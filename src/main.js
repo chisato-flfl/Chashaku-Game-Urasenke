@@ -121,14 +121,16 @@ function showMeiMenu() {
     <div class="menu-container animate-in">
         <h2><ruby>茶杓<rt>ちゃしゃく</rt></ruby>の<ruby>銘<rt>めい</rt></ruby>クイズ</h2>
         <p>クイズに<ruby>挑戦<rt>ちょうせん</rt></ruby>する<ruby>月<rt>つき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p>
-        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
-          <button id="start-mei-7" class="primary-btn"><ruby>七月<rt>しちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
+        <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-top: 2rem;">
+          <button id="start-mei-9" class="primary-btn"><ruby>九月<rt>くがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-8" class="primary-btn"><ruby>八月<rt>はちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
+          <button id="start-mei-7" class="primary-btn"><ruby>七月<rt>しちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
         </div>
     </div>
   `;
-  document.getElementById('start-mei-7').addEventListener('click', () => startMeiQuiz(7));
+  document.getElementById('start-mei-9').addEventListener('click', () => startMeiQuiz(9));
   document.getElementById('start-mei-8').addEventListener('click', () => startMeiQuiz(8));
+  document.getElementById('start-mei-7').addEventListener('click', () => startMeiQuiz(7));
 }
 
 function startMeiQuiz(month) {
@@ -147,7 +149,7 @@ function showMeiQuestion() {
   
   const mei = currentMeiData[Math.floor(Math.random() * currentMeiData.length)];
   const options = generateOptions(currentMeiData, mei, 'mei');
-  const monthStr = currentMeiMonth === 7 ? '<ruby>七月<rt>しちがつ</rt></ruby>' : '<ruby>八月<rt>はちがつ</rt></ruby>';
+  const monthStr = currentMeiMonth === 9 ? '<ruby>九月<rt>くがつ</rt></ruby>' : (currentMeiMonth === 8 ? '<ruby>八月<rt>はちがつ</rt></ruby>' : '<ruby>七月<rt>しちがつ</rt></ruby>');
 
   appContent.innerHTML = `
     <div class="quiz-container">
@@ -296,7 +298,7 @@ function showResult(type) {
     title = '<ruby>家元<rt>いえもと</rt></ruby>クイズ <ruby>修了<rt>しゅうりょう</rt></ruby>';
     restartFn = startQuiz;
   } else if (type === 'mei') {
-    const monthStr = currentMeiMonth === 7 ? '<ruby>七月<rt>しちがつ</rt></ruby>' : '<ruby>八月<rt>はちがつ</rt></ruby>';
+    const monthStr = currentMeiMonth === 9 ? '<ruby>九月<rt>くがつ</rt></ruby>' : (currentMeiMonth === 8 ? '<ruby>八月<rt>はちがつ</rt></ruby>' : '<ruby>七月<rt>しちがつ</rt></ruby>');
     title = `${monthStr}の<ruby>銘<rt>めい</rt></ruby>クイズ <ruby>修了<rt>しゅうりょう</rt></ruby>`;
     restartFn = () => startMeiQuiz(currentMeiMonth);
   } else {
