@@ -116,18 +116,27 @@ function showQuestion() {
 }
 
 // --- Mei Quiz Mode ---
+function getMonthStr(month) {
+  if (month === 10) return '<ruby>十月<rt>じゅうがつ</rt></ruby>';
+  if (month === 9) return '<ruby>九月<rt>くがつ</rt></ruby>';
+  if (month === 8) return '<ruby>八月<rt>はちがつ</rt></ruby>';
+  return '<ruby>七月<rt>しちがつ</rt></ruby>';
+}
+
 function showMeiMenu() {
   appContent.innerHTML = `
     <div class="menu-container animate-in">
         <h2><ruby>茶杓<rt>ちゃしゃく</rt></ruby>の<ruby>銘<rt>めい</rt></ruby>クイズ</h2>
         <p>クイズに<ruby>挑戦<rt>ちょうせん</rt></ruby>する<ruby>月<rt>つき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p>
         <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-top: 2rem;">
+          <button id="start-mei-10" class="primary-btn"><ruby>十月<rt>じゅうがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-9" class="primary-btn"><ruby>九月<rt>くがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-8" class="primary-btn"><ruby>八月<rt>はちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-7" class="primary-btn"><ruby>七月<rt>しちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
         </div>
     </div>
   `;
+  document.getElementById('start-mei-10').addEventListener('click', () => startMeiQuiz(10));
   document.getElementById('start-mei-9').addEventListener('click', () => startMeiQuiz(9));
   document.getElementById('start-mei-8').addEventListener('click', () => startMeiQuiz(8));
   document.getElementById('start-mei-7').addEventListener('click', () => startMeiQuiz(7));
@@ -149,7 +158,7 @@ function showMeiQuestion() {
   
   const mei = currentMeiData[Math.floor(Math.random() * currentMeiData.length)];
   const options = generateOptions(currentMeiData, mei, 'mei');
-  const monthStr = currentMeiMonth === 9 ? '<ruby>九月<rt>くがつ</rt></ruby>' : (currentMeiMonth === 8 ? '<ruby>八月<rt>はちがつ</rt></ruby>' : '<ruby>七月<rt>しちがつ</rt></ruby>');
+  const monthStr = getMonthStr(currentMeiMonth);
 
   appContent.innerHTML = `
     <div class="quiz-container">
@@ -298,7 +307,7 @@ function showResult(type) {
     title = '<ruby>家元<rt>いえもと</rt></ruby>クイズ <ruby>修了<rt>しゅうりょう</rt></ruby>';
     restartFn = startQuiz;
   } else if (type === 'mei') {
-    const monthStr = currentMeiMonth === 9 ? '<ruby>九月<rt>くがつ</rt></ruby>' : (currentMeiMonth === 8 ? '<ruby>八月<rt>はちがつ</rt></ruby>' : '<ruby>七月<rt>しちがつ</rt></ruby>');
+    const monthStr = getMonthStr(currentMeiMonth);
     title = `${monthStr}の<ruby>銘<rt>めい</rt></ruby>クイズ <ruby>修了<rt>しゅうりょう</rt></ruby>`;
     restartFn = () => startMeiQuiz(currentMeiMonth);
   } else {
@@ -412,6 +421,26 @@ function showSchedule() {
     `;
   }
 
+  // October
+  const lessonDaysOctober = [2, 9, 10, 17, 23, 24, 30, 31];
+  const daysInMonthOctober = 31;
+  const startDayOctober = 4; // October 1st 2026 is Thursday (4)
+  
+  let calendarHtmlOctober = '';
+  for (let i = 0; i < startDayOctober; i++) {
+    calendarHtmlOctober += '<div class="calendar-day empty"></div>';
+  }
+  
+  for (let day = 1; day <= daysInMonthOctober; day++) {
+    const isLesson = lessonDaysOctober.includes(day);
+    calendarHtmlOctober += `
+      <div class="calendar-day ${isLesson ? 'lesson-day' : ''}">
+        <span class="day-num">${day}</span>
+        ${isLesson ? '<span class="lesson-label">お<ruby>稽古<rt>けいこ</rt></ruby></span>' : ''}
+      </div>
+    `;
+  }
+
   // September
   const lessonDaysSeptember = [11, 12, 18, 19, 25, 26];
   const daysInMonthSeptember = 30;
@@ -497,7 +526,17 @@ function showSchedule() {
         <h2>お<ruby>稽古<rt>けいこ</rt></ruby>カレンダー</h2>
         <p><ruby>熊谷<rt>くまがい</rt></ruby><ruby>社中<rt>しゃちゅう</rt></ruby>のお<ruby>稽古<rt>けいこ</rt></ruby><ruby>日<rt>び</rt></ruby>は<ruby>以下<rt>いか</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです。</p>
         
-        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;"><ruby>九月<rt>くがつ</rt></ruby></h3>
+        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;"><ruby>十月<rt>じゅうがつ</rt></ruby></h3>
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <div><ruby>日<rt>にち</rt></ruby></div><div><ruby>月<rt>げつ</rt></ruby></div><div><ruby>火<rt>か</rt></ruby></div><div><ruby>水<rt>すい</rt></ruby></div><div><ruby>木<rt>もく</rt></ruby></div><div><ruby>金<rt>きん</rt></ruby></div><div><ruby>土<rt>ど</rt></ruby></div>
+            </div>
+            <div class="calendar-grid">
+                ${calendarHtmlOctober}
+            </div>
+        </div>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 0.5rem;"><ruby>九月<rt>くがつ</rt></ruby></h3>
         <div class="calendar-card">
             <div class="calendar-header">
                 <div><ruby>日<rt>にち</rt></ruby></div><div><ruby>月<rt>げつ</rt></ruby></div><div><ruby>火<rt>か</rt></ruby></div><div><ruby>水<rt>すい</rt></ruby></div><div><ruby>木<rt>もく</rt></ruby></div><div><ruby>金<rt>きん</rt></ruby></div><div><ruby>土<rt>ど</rt></ruby></div>
