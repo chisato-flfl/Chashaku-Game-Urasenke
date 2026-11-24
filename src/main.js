@@ -117,6 +117,7 @@ function showQuestion() {
 
 // --- Mei Quiz Mode ---
 function getMonthStr(month) {
+  if (month === 12) return '<ruby>十二月<rt>じゅうにがつ</rt></ruby>';
   if (month === 11) return '<ruby>十一月<rt>じゅういちがつ</rt></ruby>';
   if (month === 10) return '<ruby>十月<rt>じゅうがつ</rt></ruby>';
   if (month === 9) return '<ruby>九月<rt>くがつ</rt></ruby>';
@@ -130,6 +131,7 @@ function showMeiMenu() {
         <h2><ruby>茶杓<rt>ちゃしゃく</rt></ruby>の<ruby>銘<rt>めい</rt></ruby>クイズ</h2>
         <p>クイズに<ruby>挑戦<rt>ちょうせん</rt></ruby>する<ruby>月<rt>つき</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください。</p>
         <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-top: 2rem;">
+          <button id="start-mei-12" class="primary-btn"><ruby>十二月<rt>じゅうにがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-11" class="primary-btn"><ruby>十一月<rt>じゅういちがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-10" class="primary-btn"><ruby>十月<rt>じゅうがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
           <button id="start-mei-9" class="primary-btn"><ruby>九月<rt>くがつ</rt></ruby>の<ruby>銘<rt>めい</rt></ruby></button>
@@ -138,6 +140,7 @@ function showMeiMenu() {
         </div>
     </div>
   `;
+  document.getElementById('start-mei-12').addEventListener('click', () => startMeiQuiz(12));
   document.getElementById('start-mei-11').addEventListener('click', () => startMeiQuiz(11));
   document.getElementById('start-mei-10').addEventListener('click', () => startMeiQuiz(10));
   document.getElementById('start-mei-9').addEventListener('click', () => startMeiQuiz(9));
