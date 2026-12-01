@@ -428,7 +428,7 @@ function showSchedule() {
   }
 
   // December
-  const lessonDaysDecember = [4, 5, 12, 18, 19, 25, 26];
+  const lessonDaysDecember = [4, 5, 11, 12, 18, 19, 26];
   const daysInMonthDecember = 31;
   const startDayDecember = 2; // December 1st 2026 is Tuesday (2)
   
