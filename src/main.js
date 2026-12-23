@@ -592,7 +592,7 @@ function showSchedule() {
         <h2>お<ruby>稽古<rt>けいこ</rt></ruby>カレンダー</h2>
         <p><ruby>熊谷<rt>くまがい</rt></ruby><ruby>社中<rt>しゃちゅう</rt></ruby>のお<ruby>稽古<rt>けいこ</rt></ruby><ruby>日<rt>び</rt></ruby>は<ruby>以下<rt>いか</rt></ruby>の<ruby>通<rt>とお</rt></ruby>りです。</p>
         
-        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;">2027<ruby>年<rt>ねん</rt></ruby> <ruby>一月<rt>いちがつ</rt></ruby></h3>
+        <h3 style="margin-top: 1rem; margin-bottom: 0.5rem;">2027<ruby>年<rt>ねん</rt></ruby>1<ruby>月<rt>がつ</rt></ruby></h3>
         <div class="calendar-card">
             <div class="calendar-header">
                 <div><ruby>日<rt>にち</rt></ruby></div><div><ruby>月<rt>げつ</rt></ruby></div><div><ruby>火<rt>か</rt></ruby></div><div><ruby>水<rt>すい</rt></ruby></div><div><ruby>木<rt>もく</rt></ruby></div><div><ruby>金<rt>きん</rt></ruby></div><div><ruby>土<rt>ど</rt></ruby></div>
